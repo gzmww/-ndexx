@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Rıfat Yurttaş tariflerinden oluşan yemek panosu. Genel malzeme kategorileri, yemeklere göre malzemeler ve miktarlı yapılış adımları. Koyu tema, kompakt kartlar.">
+<title>Yemek Panosu</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#161616;--card:#262321;--line:#3d3834;--txt:#f2efe9;--muted:#a79f96;--acc:#f0a060;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;line-height:1.4}
+header{padding:12px 10px 0;max-width:1200px;margin:0 auto}
+header h1{margin:0;font-size:18px;color:var(--acc);font-weight:600}
+header p{margin:2px 0 0;color:var(--muted);font-size:11px}
+section{max-width:1200px;margin:0 auto;padding:8px 10px 0}
+h2.sec{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 2px 6px;font-weight:600}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.cats{margin-bottom:6px}
+.card h3{cursor:grab}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 9px}
+.card h3{margin:0 0 4px;font-size:13px;color:var(--acc);line-height:1.25}
+ul{list-style:none;margin:0;padding:0}
+li{padding:2px 3px;border-radius:6px;cursor:pointer;font-size:11.5px;line-height:1.3;display:flex;gap:6px}
+li:before{content:"";flex:0 0 10px;height:10px;margin-top:3px;border:1.5px solid var(--acc);border-radius:50%}
+li.done{color:var(--muted);text-decoration:line-through}
+li.done:before{background:var(--acc)}
+hr{border:0;border-top:1px dashed var(--line);margin:18px auto 0;max-width:1200px}
+ol{margin:0;padding-left:16px;font-size:12px;line-height:1.35}
+ol li{display:list-item;padding:2px 0;cursor:default;list-style:decimal}
+ol li:before{content:none}
+.empty{font-size:11.5px;color:var(--muted);font-style:italic;border:1px dashed var(--line);border-radius:8px;padding:6px 8px}
+.ed{min-height:70px;font-size:12px;line-height:1.35;color:var(--txt);outline:none;white-space:pre-wrap}
+.ed:empty:before{content:"Buraya yazın...";color:var(--muted)}
+.free li:before{content:none}
+.free li{cursor:default}
+.free .cb{flex:0 0 10px;height:10px;margin-top:3px;border:1.5px solid var(--acc);border-radius:50%;cursor:pointer}
+.free li.done .cb{background:var(--acc)}
+.free .t{flex:1;min-width:0;outline:none}
+.free li.done .t{color:var(--muted);text-decoration:line-through}
+.add{margin-top:4px;width:100%;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:6px;font-size:11px;padding:2px 6px}
+.oven{font-size:11px;color:var(--acc);margin:2px 0 6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Yemek Panosu</h1>
+  <p>Malzemelere dokunarak işaretleyebilirsiniz.</p>
+</header>
+
+<section>
+  <h2 class="sec">Genel malzeme listesi</h2>
+  <div class="cats">
+    <div class="card"><h3>Sebzeler</h3><ul>
+      <li>Karnabahar</li><li>Soğan</li><li>Havuç</li><li>Sarımsak</li><li>Taze fasulye</li><li>Domates</li><li>Patates</li><li>Kırmızı kapya biber</li><li>Yeşil biber</li><li>Patlıcan</li><li>Bamya</li><li>Kabak</li><li>Taze soğan</li><li>Yeşil köy biberi</li>
+    </ul></div>
+    <div class="card"><h3>Et, süt, yumurta, yeşillik, limon</h3><ul>
+      <li>Limon</li><li>Maydanoz</li><li>Nane</li><li>Dereotu</li><li>Reyhan, fesleğen</li><li>Tavuk but</li><li>Yoğurt</li><li>Eski kaşar</li><li>Yumurta</li><li>Tereyağı</li>
+    </ul></div>
+    <div class="card"><h3>Baharatlar</h3><ul>
+      <li>Tuz</li><li>Karabiber</li><li>Pulbiber</li><li>Toz biber</li><li>Tatlı toz biber</li><li>Kimyon</li><li>Tarçın</li><li>Köri / garam masala</li><li>İnce kıl biber</li>
+    </ul></div>
+    
+    <div class="card"><h3>Kuru gıda</h3><ul>
+      <li>Un</li><li>Mısır unu</li><li>Galeta unu</li><li>Susam</li><li>Toz şeker</li><li>Biber salçası</li><li>Domates salçası</li><li>Defne yaprağı</li><li>Kırmızı mercimek</li><li>Nohut</li>
+    </ul></div>
+    <div class="card free" data-k="free1"><h3>Alışveriş 1</h3><ul class="fl"></ul><button class="add">+ satır</button></div>
+    <div class="card free" data-k="free2"><h3>Alışveriş 2</h3><ul class="fl"></ul><button class="add">+ satır</button></div>
+    
+  </div>
+
+  <h2 class="sec">Yemeklere göre malzemeler</h2>
+  <div class="row">
+    <div class="card"><h3>Terbiyeli Karnabahar</h3><ul>
+      <li>1 küçük boy karnabahar</li><li>1 soğan</li><li>1 havuç (rendelenmiş)</li><li>1 avuç kuru üzüm</li><li>1 parça limon kabuğu</li><li>2 su bardağı sıcak su</li><li>2 yemek kaşığı yoğurt</li><li>1 yemek kaşığı un</li><li>1 tatlı kaşığı köri</li><li>5 diş sarımsak</li>
+    </ul></div>
+    <div class="card"><h3>Zeytinyağlı Patates</h3><ul>
+      <li>6 küçük patates (ya da 3 büyük)</li><li>2 iri soğan</li><li>8 diş sarımsak</li><li>2 kırmızı kapya biber</li><li>½ çay bardağı zeytinyağı</li><li>1,5 çay bardağı sıcak su</li><li>2 tatlı kaşığı tuz</li><li>½ tatlı kaşığı kimyon</li><li>1 tatlı kaşığı pulbiber</li><li>½ çay kaşığı tarçın</li><li>1 avuç maydanoz</li>
+    </ul></div>
+    <div class="card"><h3>Bamya</h3><ul>
+      <li>½ kilo bamya</li><li>5 adet domates rendesi</li><li>½ limon suyu</li><li>1 çay bardağı zeytinyağı</li><li>1 tatlı kaşığı toz biber</li><li>Tuz</li>
+    </ul></div>
+    <div class="card"><h3>Şakşuka</h3><ul>
+      <li>5-6 adet patlıcan</li><li>5 adet yeşil biber</li><li>5 adet domates rendesi</li><li>5 diş sarımsak</li><li>1 çay bardağı zeytinyağı</li><li>1 çorba kaşığı kuru reyhan</li><li>Tuz</li>
+    </ul></div>
+    <div class="card"><h3>Kağıtta Tavuk</h3><ul>
+      <li>6 parça kemikli tavuk but</li><li>½ limon suyu</li><li>3 adet patates</li><li>4 adet yeşil biber</li><li>Tuz, karabiber</li>
+    </ul></div>
+    <div class="card"><h3>Kırmızı Mercimekli Köfte</h3><ul>
+      <li>1 su bardağı kırmızı mercimek</li><li>1 orta boy patates</li><li>1 küçük soğan (ince doğranmış)</li><li>2 diş sarımsak</li><li>1 çay kaşığı tuz</li><li>1 çay kaşığı kimyon</li><li>1 çay kaşığı köri veya garam masala</li><li>½ çay kaşığı pul biber</li><li>5 yemek kaşığı galeta unu</li><li>2 yemek kaşığı maydanoz veya kişniş</li><li>Yanında: sarımsaklı yoğurt</li>
+    </ul></div>
+    <div class="card"><h3>Zeytinyağlı Taze Fasulye</h3><ul>
+      <li>700 g taze fasulye</li><li>10 diş sarımsak</li><li>4 adet olgun domates</li><li>1 soğan</li><li>1 tatlı kaşığı toz şeker</li><li>1 çay bardağı zeytinyağı</li>
+    </ul></div>
+    <div class="card"><h3>Mücver</h3><ul>
+      <li>8 küçük kabak (ya da 6 büyük)</li><li>2 soğan</li><li>1 çay bardağı susam</li><li>2 diş sarımsak</li><li>½ demet nane</li><li>½ demet dereotu</li><li>1,5 su bardağı mısır unu</li><li>1 su bardağı rendelenmiş tulum/eski kaşar</li><li>3 yumurta</li><li>1 tatlı kaşığı toz biber</li><li>Tuz, karabiber</li><li>1 çay bardağı zeytinyağı</li>
+    </ul></div>
+    <div class="card"><h3>Tavuk Sote</h3><ul>
+      <li>5 parça kemiksiz tavuk but (750 g)</li><li>1,5 su bardağı su</li><li>2 adet defne yaprağı</li><li>15 adet ince kıl biber</li><li>10 diş sarımsak</li><li>3 adet domates rendesi</li><li>1 tepeleme kaşık biber salçası</li><li>2 yemek kaşığı tereyağı</li><li>1 tatlı kaşığı karabiber</li><li>1 tatlı kaşığı pulbiber</li><li>½ tatlı kaşığı kimyon</li><li>1 tutam tarçın</li>
+    </ul></div>
+    <div class="card"><h3>Fırında Nohut</h3><ul>
+      <li>500 g haşlanmış nohut</li><li>1 demet taze soğan</li><li>1 kırmızı kapya biber</li><li>3 adet yeşil köy biberi</li><li>5 diş sarımsak</li><li>½ yemek kaşığı domates salçası</li><li>½ yemek kaşığı biber salçası</li><li>1 tatlı kaşığı kimyon</li><li>1 tatlı kaşığı pulbiber</li><li>1 tatlı kaşığı tatlı toz biber</li><li>1 tatlı kaşığı karabiber</li><li>1,5 tatlı kaşığı tuz</li><li>3 yemek kaşığı tereyağı</li>
+    </ul></div>
+    <div class="card"><h3>Patlıcan Harcı</h3><ul>
+      <li>4 adet közlenmiş patlıcan</li><li>6 yemek kaşığı yoğurt</li><li>2 diş sarımsak</li><li>1,5 yemek kaşığı un</li>
+    </ul></div>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <h2 class="sec">Yapılış</h2>
+  <div class="row">
+    <div class="card"><h3>Terbiyeli Karnabahar</h3><ol>
+      <li>1 soğan ve 1 havucu rendeleyip kısık ateşte şeffaflaşana kadar terletiyoruz.</li>
+      <li>1 küçük boy karnabaharı tencerenin kenarına sıyırıp yağda hafifçe mühürlüyoruz.</li>
+      <li>1 avuç suda ıslattığımız kuru üzümü, 1 parça limon kabuğunu ve 2 su bardağı sıcak suyu ekleyip karnabaharlar yumuşayana kadar kısık ateşte pişiriyoruz.</li>
+      <li>2 yemek kaşığı yoğurt, 1 yemek kaşığı un, 1 tatlı kaşığı köri ve 5 diş sarımsağı karıştırıp tencerenin suyundan ekleyerek temperliyoruz, yemeğe ekliyoruz.</li>
+      <li>Fokurdamaya başlayınca ocaktan alıyoruz.</li>
+    </ol></div>
+    <div class="card"><h3>Zeytinyağlı Patates</h3><ol>
+      <li>½ çay bardağı zeytinyağında 2 iri soğanı orta ateşte, kapağı kapalı ve ara ara karıştırarak yaklaşık 20 dakika terletiyoruz. Macun kıvamına gelsin, rengi değişmesin.</li>
+      <li>2 kırmızı kapya biberi ve 8 diş sarımsağı ekleyip kapağı kapalı 5 dakika daha pişiriyoruz.</li>
+      <li>6 küçük patatesi (ya da 3 büyük) ikiye bölüp tencerenin tabanına yerleştiriyoruz, 5 dakika yağ ile pişiriyoruz.</li>
+      <li>2 tatlı kaşığı tuz, ½ tatlı kaşığı kimyon, 1 tatlı kaşığı pulbiber ve ½ çay kaşığı tarçını ekliyoruz.</li>
+      <li>En son 1,5 çay bardağı sıcak suyu ekleyip kısık ateşte patatesler yumuşayana kadar pişiriyoruz.</li>
+      <li>İster sıcak, ister ılık, ister soğuk servis edip üzerine 1 avuç maydanoz serpiyoruz.</li>
+    </ol></div>
+    <div class="card"><h3>Bamya</h3><ol>
+      <li>½ kilo bamyayı videoda gösterildiği gibi ayıklıyoruz.</li>
+      <li>Kızgın 1 çay bardağı zeytinyağında bamyaları yaklaşık 6 dakika kavuruyoruz.</li>
+      <li>5 adet domates rendesi, ½ limonun suyu, 1 tatlı kaşığı toz biber ve tuzu ekleyip kapağı kapalı kısık ateşte bamyalar yumuşayana kadar, yaklaşık 30 dakika pişiriyoruz.</li>
+      <li>Ilık ya da soğuk servis ediyoruz.</li>
+    </ol></div>
+    <div class="card"><h3>Şakşuka</h3><ol>
+      <li>5 yeşil biberi yağsız kuru tavada közleyip kenara alıyoruz.</li>
+      <li>5-6 patlıcanı küp doğrayıp tuzlu suda bekletiyoruz, süzüyoruz.</li>
+      <li>1 çay bardağı zeytinyağını kızdırıp patlıcanları kızartıyoruz.</li>
+      <li>6 dakika sonra 5 adet domates rendesi, 5 diş sarımsak, közlenmiş biberler ve 1 çorba kaşığı kuru reyhanı ekliyoruz.</li>
+      <li>Kapağı kapalı pişiriyoruz. Yağ üstüne çıkınca hazır; ılık ya da soğuk tüketiyoruz.</li>
+    </ol></div>
+    <div class="card"><h3>Kağıtta Tavuk</h3><ol>
+      <li>6 parça kemikli tavuk butu tuz, karabiber ve ½ limonun suyuyla hazırlayıp kağıda sarıyoruz.</li>
+      <li>Çok kısık ateşte tam 2 saat pişiriyoruz (en küçük ocağın en kısığında).</li>
+      <li>İlk 1 saat hiç dokunmuyoruz, ocakta kendi kendine pişsin.</li>
+      <li>1 saat sonra tavukları çeviriyoruz; 3 patates ve 4 yeşil biberi ekleyip kağıdı örtüyoruz, 1 saat daha pişiriyoruz.</li>
+      <li>Mümkün olduğunca kapağı açmıyor, tavuklarla oynamıyoruz.</li>
+    </ol></div>
+    <div class="card"><h3>Kırmızı Mercimekli Köfte</h3><ol>
+      <li>1 su bardağı kırmızı mercimeği 2 su bardağı suyla haşlayıp ara ara karıştırarak suyunu çektiriyoruz.</li>
+      <li>1 orta boy patatesi haşlayıp soğutuyoruz.</li>
+      <li>Mercimek ve patatesi 1 küçük ince doğranmış soğan, 2 diş sarımsak, 1 çay kaşığı tuz, 1 çay kaşığı kimyon, 1 çay kaşığı köri veya garam masala ve ½ çay kaşığı pul biberle yoğuruyoruz.</li>
+      <li>5 yemek kaşığı galeta unu ve 2 yemek kaşığı maydanoz (ya da kişniş) ekleyip hamuru karıştırıyor, köfteleri şekillendiriyoruz.</li>
+      <li>Tavada kızartıyoruz; dışı renk alıp içi yumuşak kalmalı. Sarımsaklı yoğurtla servis ediyoruz.</li>
+    </ol></div>
+    <div class="card"><h3>Zeytinyağlı Taze Fasulye</h3>
+      <div class="empty">Videoda yapılış adımı yok.</div></div>
+    <div class="card"><h3>Mücver</h3>
+      <div class="empty">Videoda yapılış adımı yok.</div></div>
+    <div class="card"><h3>Tavuk Sote</h3>
+      <div class="empty">Videoda yapılış adımı yok.</div></div>
+    <div class="card"><h3>Fırında Nohut</h3>
+      <div class="oven">Fırın: 200 derece, 40 dakika</div>
+      <div class="empty">Videoda yapılış adımı yok.</div></div>
+    <div class="card"><h3>Patlıcan Harcı</h3>
+      <div class="empty">Videoda bu tarife ait net yapılış yok.</div></div>
+  </div>
+</section>
+
+<script>
+(function(){
+var grid=document.querySelector('.cats');
+var KEY='pano-cats-order';
+try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){o.forEach(function(t){var c=[...grid.children].find(function(x){return x.querySelector('h3').textContent===t;});if(c)grid.appendChild(c);});}}catch(e){}
+var drag=null;
+function end(){if(!drag)return;drag.style.opacity='';drag=null;try{localStorage.setItem(KEY,JSON.stringify([...grid.children].map(function(c){return c.querySelector('h3').textContent;})));}catch(e){}}
+grid.querySelectorAll('.card h3').forEach(function(h){
+h.style.touchAction='none';
+h.addEventListener('pointerdown',function(e){drag=h.parentNode;drag.style.opacity='.6';h.setPointerCapture(e.pointerId);});
+h.addEventListener('pointermove',function(e){if(!drag)return;var el=document.elementFromPoint(e.clientX,e.clientY);var t=el&&el.closest?el.closest('.card'):null;if(t&&t!==drag&&t.parentNode===grid){var r=t.getBoundingClientRect();var after=(e.clientX>r.left+r.width/2)||(e.clientY>r.top+r.height/2);grid.insertBefore(drag,after?t.nextSibling:t);}});
+h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+});
+})();
+document.querySelectorAll('.free').forEach(function(card){
+var k='pano-'+card.dataset.k;var ul=card.querySelector('ul');
+function addLine(t,d){var li=document.createElement('li');li.innerHTML='<span class="cb"></span><span class="t" contenteditable="true"></span>';li.querySelector('.t').textContent=t||'';if(d)li.classList.add('done');ul.appendChild(li);}
+function save(){try{localStorage.setItem(k,JSON.stringify([...ul.children].map(function(li){return {t:li.querySelector('.t').textContent,d:li.classList.contains('done')};})));}catch(e){}}
+var data=null;try{data=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+if(data&&data.length){data.forEach(function(x){addLine(x.t,x.d);});}else{for(var i=0;i<6;i++){addLine('',false);}}
+ul.addEventListener('click',function(e){if(e.target.classList.contains('cb')){e.target.parentNode.classList.toggle('done');save();}});
+ul.addEventListener('input',save);
+card.querySelector('.add').addEventListener('click',function(){addLine('',false);save();});
+});
+document.querySelectorAll('ul:not(.fl) li').forEach(function(li){
+  li.addEventListener('click',function(){li.classList.toggle('done');});
+});
+</script>
+</body>
+</html>
